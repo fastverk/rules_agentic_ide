@@ -95,6 +95,7 @@ jobs:
             tool_java_runtime_version=remotejdk_21
             //...
           test-args: |
+            --jobs=2
             --define
             java_runtime_version=remotejdk_21
             --define
