@@ -154,6 +154,8 @@ jobs:
             exit 1
           fi
   bazel:
+    env:
+      USE_BAZEL_VERSION: "9.3.3"
     name: Bazel
     if: >-
       !cancelled() && github.ref == 'refs/heads/ci/roma-qualification'
