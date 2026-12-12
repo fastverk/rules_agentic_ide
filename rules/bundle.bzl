@@ -88,14 +88,14 @@ def agent_bundle(name, projections, members = None, graph = None, visibility = N
         )
         parts.append(":" + part)
 
-    # Concatenate the per-query N-Triples into one filespec. N-Triples is
-    # line-oriented and order-independent, so a plain cat is a valid
-    # merge; Jena mints content-hash blank-node labels, so a frontmatter
-    # entry shared across IDE projections collapses to one bnode.
+    # Canonicalize after combining the projections so blank-node identity
+    # within the bundle is preserved while its serialization is stable.
+    canonicalizer = Label("//tools/rdf_bundle_canonicalize")
     native.genrule(
         name = name,
         srcs = parts,
         outs = [name + ".nt"],
-        cmd = "cat $(SRCS) > $@",
+        tools = [canonicalizer],
+        cmd = "set -o pipefail; cat $(SRCS) | $(execpath {}) > $@".format(canonicalizer),
         visibility = visibility,
     )
