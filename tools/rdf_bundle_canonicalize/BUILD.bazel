@@ -1,0 +1,18 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+rust_binary(
+    name = "rdf_bundle_canonicalize",
+    srcs = ["main.rs"],
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:oxrdf",
+        "@crates//:oxttl",
+    ],
+)
+
+rust_test(
+    name = "rdf_bundle_canonicalize_test",
+    crate = ":rdf_bundle_canonicalize",
+    edition = "2021",
+)
